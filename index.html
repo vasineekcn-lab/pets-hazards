@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือความปลอดภัยสัตว์เลี้ยง — แมวและสุนัข</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF6EC;
+    --cream-2:#F7F0DF;
+    --paper:#FFFDF8;
+    --ink:#2B2620;
+    --ink-soft:#6b6255;
+    --line:#E6DCC6;
+
+    --cat:#D97B1F;
+    --cat-deep:#B85F16;
+    --cat-bg:#FBEBD9;
+
+    --dog:#8A5A2B;
+    --dog-deep:#6B4420;
+    --dog-bg:#F1E4D3;
+
+    --red:#C0392B;
+    --orange:#D97B1F;
+    --plant:#8A5A2B;
+    --yellow:#C99A2E;
+    --oilsafe:#6C8B45;
+    --gray:#5B5850;
+    --green:#417A45;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    font-family:'Sarabun','Waree','Purisa',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  .wrap{
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    padding:28px 0 0;
+  }
+  .brandrow{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    color:var(--ink-soft);
+    letter-spacing:.02em;
+  }
+  .brandrow svg{ width:22px; height:22px; flex-shrink:0; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:56px 0 40px;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:40px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    font-weight:600;
+    font-size:12.5px;
+    letter-spacing:.08em;
+    color:var(--cat-deep);
+    background:var(--cat-bg);
+    border:1px solid rgba(217,123,31,0.35);
+    padding:5px 12px;
+    border-radius:100px;
+    margin-bottom:18px;
+  }
+  h1{
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    font-weight:700;
+    font-size:40px;
+    line-height:1.22;
+    margin:0 0 18px;
+    letter-spacing:-0.01em;
+  }
+  h1 .accent{ color:var(--cat-deep); }
+  .hero p.lead{
+    font-size:16.5px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    max-width:46ch;
+    margin:0 0 26px;
+  }
+  .hero-cta{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .btn-ghost{
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    color:var(--ink);
+    text-decoration:none;
+    border:1.5px solid var(--line);
+    padding:11px 20px;
+    border-radius:10px;
+    transition:border-color .15s ease, transform .15s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .btn-ghost:hover{ border-color:var(--cat); transform:translateY(-1px); }
+
+  /* signature hero art: two overlapping ID tags */
+  .tagart{
+    position:relative;
+    height:280px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .idtag{
+    position:absolute;
+    width:172px;
+    height:216px;
+    border-radius:22px;
+    box-shadow:0 18px 34px -14px rgba(43,38,32,0.35);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-end;
+    padding-bottom:20px;
+    opacity:0;
+    animation:tagIn .7s ease forwards;
+  }
+  .idtag .hole{
+    position:absolute;
+    top:14px;
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    background:var(--cream);
+    box-shadow:inset 0 0 0 3px rgba(43,38,32,0.18);
+  }
+  .idtag .ring{
+    position:absolute;
+    top:-16px;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    border:4px solid var(--ink-soft);
+    background:transparent;
+    opacity:.55;
+  }
+  .idtag.cat{
+    background:linear-gradient(160deg, var(--orange), var(--cat-deep));
+    left:calc(50% - 150px);
+    transform:rotate(-7deg);
+    animation-delay:.05s;
+  }
+  .idtag.dog{
+    background:linear-gradient(160deg, #A9713A, var(--dog-deep));
+    left:calc(50% - 20px);
+    transform:rotate(6deg);
+    animation-delay:.2s;
+  }
+  .idtag svg{ width:74px; height:74px; }
+  .idtag .tagword{
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:.12em;
+    color:rgba(255,255,255,0.92);
+    margin-top:8px;
+  }
+  @keyframes tagIn{
+    from{ opacity:0; transform:translateY(14px) rotate(var(--r,0deg)); }
+    to{ opacity:1; }
+  }
+
+  /* ---------- risk legend strip ---------- */
+  .legend{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:18px 0;
+    margin-bottom:56px;
+  }
+  .legend-label{
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    font-size:11.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    letter-spacing:.06em;
+    margin-bottom:12px;
+  }
+  .legend-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 22px;
+  }
+  .legend-item{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:13px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .dot{ width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+
+  /* ---------- cards ---------- */
+  .cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+    margin-bottom:60px;
+  }
+  .petcard{
+    position:relative;
+    display:block;
+    text-decoration:none;
+    color:inherit;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:30px 28px 26px;
+    overflow:hidden;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .petcard:hover{
+    transform:translateY(-4px);
+    box-shadow:0 22px 40px -22px rgba(43,38,32,0.28);
+  }
+  .petcard::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:6px;
+  }
+  .petcard.cat::before{ background:linear-gradient(90deg,var(--orange),var(--cat-deep)); }
+  .petcard.cat:hover{ border-color:var(--cat); }
+  .petcard.dog::before{ background:linear-gradient(90deg,#A9713A,var(--dog-deep)); }
+  .petcard.dog:hover{ border-color:var(--dog); }
+
+  .petcard .icirc{
+    width:56px; height:56px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:18px;
+  }
+  .petcard.cat .icirc{ background:var(--cat-bg); }
+  .petcard.dog .icirc{ background:var(--dog-bg); }
+  .petcard .icirc svg{ width:30px; height:30px; }
+
+  .petcard .kicker{
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    font-weight:700;
+    font-size:11.5px;
+    letter-spacing:.1em;
+    margin-bottom:6px;
+  }
+  .petcard.cat .kicker{ color:var(--cat-deep); }
+  .petcard.dog .kicker{ color:var(--dog-deep); }
+
+  .petcard h2{
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    font-weight:600;
+    font-size:22px;
+    margin:0 0 12px;
+  }
+
+  .stats{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:14px;
+  }
+  .chip{
+    font-size:12px;
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    font-weight:500;
+    padding:4px 10px;
+    border-radius:100px;
+    background:var(--cream-2);
+    color:var(--ink-soft);
+    border:1px solid var(--line);
+  }
+
+  .petcard p.desc{
+    font-size:14px;
+    line-height:1.65;
+    color:var(--ink-soft);
+    margin:0 0 20px;
+  }
+
+  .openrow{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    font-weight:600;
+    font-size:14px;
+  }
+  .petcard.cat .openrow{ color:var(--cat-deep); }
+  .petcard.dog .openrow{ color:var(--dog-deep); }
+  .openrow svg{ width:16px; height:16px; transition:transform .18s ease; }
+  .petcard:hover .openrow svg{ transform:translateX(4px); }
+
+  /* ---------- note ---------- */
+  .disclaimer{
+    background:var(--cream-2);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 24px;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    margin-bottom:50px;
+  }
+  .disclaimer .mark{
+    font-size:20px;
+    line-height:1;
+    flex-shrink:0;
+  }
+  .disclaimer p{
+    margin:0;
+    font-size:13.5px;
+    line-height:1.7;
+    color:var(--ink-soft);
+  }
+  .disclaimer b{ color:var(--ink); }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:22px 0 40px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+
+  @media (max-width:760px){
+    .hero{ grid-template-columns:1fr; padding-top:36px; }
+    .tagart{ height:200px; order:-1; }
+    .idtag{ width:130px; height:164px; }
+    .idtag svg{ width:54px; height:54px; }
+    h1{ font-size:30px; }
+    .cards{ grid-template-columns:1fr; }
+    .wrap{ padding:0 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brandrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l2.2 4.6L19 8.3l-3.5 3.3L16.4 16 12 13.6 7.6 16l.9-4.4L5 8.3l4.8-.7L12 3z"/>
+      </svg>
+      คู่มือความปลอดภัยสัตว์เลี้ยง
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="eyebrow">อ้างอิงจากสัตวแพทย์ · ปรับให้เข้ากับบ้านคนไทย</span>
+      <h1>รู้ก่อนเสี่ยง<br>ก่อน<span class="accent">แมว</span>หรือ<span class="accent" style="color:var(--dog-deep)">หมา</span>ที่บ้านจะเจ็บตัว</h1>
+      <p class="lead">รวมพืช ยา สารเคมี และของใช้ในบ้านที่เป็นอันตรายต่อแมวและสุนัข จัดหมวดตามระดับความเสี่ยงตั้งแต่อันตรายถึงชีวิตไปจนถึงสิ่งที่ควรระวัง พร้อมอาการที่ต้องสังเกตและสิ่งที่ควรทำทันที</p>
+      <div class="hero-cta">
+        <a class="btn-ghost" href="#guides">เลือกดูคู่มือ ↓</a>
+      </div>
+    </div>
+
+    <div class="tagart" aria-hidden="true">
+      <div class="idtag cat">
+        <div class="ring"></div>
+        <div class="hole"></div>
+        <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M28 40 L20 18 L42 30 Z"/>
+          <path d="M72 40 L80 18 L58 30 Z"/>
+          <path d="M25 42 C25 65 38 80 50 80 C62 80 75 65 75 42 C75 30 64 24 50 24 C36 24 25 30 25 42 Z"/>
+          <path d="M42 52 h-6 M64 52 h6" />
+          <path d="M50 56 v4 M44 62 q6 4 12 0" />
+        </svg>
+        <div class="tagword">CAT</div>
+      </div>
+      <div class="idtag dog">
+        <div class="ring"></div>
+        <div class="hole"></div>
+        <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 30 C14 34 14 52 24 56"/>
+          <path d="M78 30 C86 34 86 52 76 56"/>
+          <ellipse cx="50" cy="52" rx="26" ry="28"/>
+          <ellipse cx="50" cy="58" rx="9" ry="7" fill="#fff" stroke="none"/>
+          <path d="M42 40 h4 M54 40 h4"/>
+          <path d="M44 68 q6 5 12 0"/>
+        </svg>
+        <div class="tagword">DOG</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="legend">
+    <div class="legend-label">ระบบสีที่ใช้ในทั้งสองคู่มือ</div>
+    <div class="legend-row">
+      <div class="legend-item"><span class="dot" style="background:var(--red)"></span>อันตรายถึงชีวิต</div>
+      <div class="legend-item"><span class="dot" style="background:var(--orange)"></span>เป็นพิษสูง</div>
+      <div class="legend-item"><span class="dot" style="background:var(--plant)"></span>พืชมีพิษ</div>
+      <div class="legend-item"><span class="dot" style="background:var(--yellow)"></span>ควรหลีกเลี่ยง</div>
+      <div class="legend-item"><span class="dot" style="background:var(--oilsafe)"></span>ทางเลือกน้ำมันหอมระเหย</div>
+      <div class="legend-item"><span class="dot" style="background:var(--gray)"></span>อาจระคายเคือง</div>
+      <div class="legend-item"><span class="dot" style="background:var(--green)"></span>ปลอดภัยกว่า</div>
+    </div>
+  </div>
+
+  <section class="cards" id="guides">
+    <a class="petcard cat" href="cat_hazards_infographic.html">
+      <div class="icirc">
+        <svg viewBox="0 0 100 100" fill="none" stroke="var(--cat-deep)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M28 40 L20 18 L42 30 Z"/>
+          <path d="M72 40 L80 18 L58 30 Z"/>
+          <path d="M25 42 C25 65 38 80 50 80 C62 80 75 65 75 42 C75 30 64 24 50 24 C36 24 25 30 25 42 Z"/>
+        </svg>
+      </div>
+      <div class="kicker">CAT · แมว</div>
+      <h2>สารอันตรายสำหรับแมว</h2>
+      <div class="stats">
+        <span class="chip">10 หมวดอันตราย</span>
+        <span class="chip">6 พืชมีพิษที่พบในไทย</span>
+      </div>
+      <p class="desc">ตั้งแต่ยาฆ่าเห็บหมัด ยาแก้ปวดของคน น้ำมันหอมระเหย ไปจนถึงดอกลิลลี่ที่อันตรายถึงชีวิตแมวโดยเฉพาะ</p>
+      <div class="openrow">
+        เปิดคู่มือแมว
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+    </a>
+
+    <a class="petcard dog" href="dog_hazards_infographic_2.html">
+      <div class="icirc">
+        <svg viewBox="0 0 100 100" fill="none" stroke="var(--dog-deep)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 30 C14 34 14 52 24 56"/>
+          <path d="M78 30 C86 34 86 52 76 56"/>
+          <ellipse cx="50" cy="52" rx="26" ry="28"/>
+        </svg>
+      </div>
+      <div class="kicker">DOG · สุนัข</div>
+      <h2>สารอันตรายสำหรับสุนัข</h2>
+      <div class="stats">
+        <span class="chip">10 หมวดอันตราย</span>
+        <span class="chip">6 พืชมีพิษที่พบในไทย</span>
+      </div>
+      <p class="desc">ตั้งแต่ไซลิทอลในหมากฝรั่ง ยาแก้ปวดของคน ไปจนถึงต้นคริสต์มาสที่มักมีขายช่วงปีใหม่</p>
+      <div class="openrow">
+        เปิดคู่มือสุนัข
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+    </a>
+  </section>
+
+  <div class="disclaimer">
+    <div class="mark">⚕️</div>
+    <p><b>คู่มือนี้เป็นข้อมูลเบื้องต้นเพื่อการป้องกัน ไม่ใช่คำวินิจฉัยทางการแพทย์</b><br>
+    หากสงสัยว่าสัตว์เลี้ยงสัมผัสหรือกินสารอันตราย ควรพาไปพบสัตวแพทย์ทันทีแม้ยังไม่แสดงอาการ เพราะพิษหลายชนิดแสดงผลช้าแต่รุนแรง</p>
+  </div>
+
+  <footer>
+    <span>แหล่งอ้างอิง: Merck Veterinary Manual, ASPCA Animal Poison Control Center, Pet Poison Helpline, AVMA</span>
+    <span>อัปเดต: กรกฎาคม 2569</span>
+  </footer>
+
+</div>
+</body>
+</html>

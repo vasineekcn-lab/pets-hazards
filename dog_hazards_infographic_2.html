@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>สารอันตรายในผลิตภัณฑ์สำหรับสุนัข</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF6EC;
+    --cream-2:#F7F0DF;
+    --ink:#3A2E22;
+    --green-deep:#3F6B4A;
+    --green-mid:#6E9B6A;
+    --red:#C0392B;
+    --red-2:#E8523F;
+    --orange:#E08A2C;
+    --orange-2:#F2A84C;
+    --yellow:#EFC75E;
+    --yellow-bg:#FBF1D6;
+    --gray:#5B5850;
+    --gray-bg:#EFEDE7;
+    --tan:#C9A15C;
+    --paper-line:#E4D9BF;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    font-family:'Sarabun','Waree','Purisa',sans-serif;
+    color:var(--ink);
+  }
+  .sheet{
+    width:1000px;
+    margin:0 auto;
+    background: var(--cream);
+    padding:28px 34px 40px;
+    position:relative;
+  }
+
+  /* ---------- Header ---------- */
+  .header{
+    position:relative;
+    padding:10px 220px 18px 90px;
+    min-height:190px;
+  }
+  .header h1{
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    font-weight:700;
+    font-size:35px;
+    line-height:1.28;
+    color:var(--red-2);
+    margin:0 0 2px;
+  }
+  .header h1 span{
+    display:block;
+    color:var(--green-deep);
+    font-size:35px;
+  }
+  .header .sub{
+    display:inline-block;
+    margin-top:12px;
+    background:#FBEADF;
+    border:1.5px solid #EBC79A;
+    color:#B05A2A;
+    font-weight:600;
+    font-size:14.5px;
+    padding:7px 18px;
+    border-radius:20px;
+  }
+  .corner-leaf{
+    position:absolute;
+    top:6px; left:-6px;
+    width:100px; opacity:.9;
+  }
+  .dog-illustration{
+    position:absolute;
+    top:-6px; right:-6px;
+    width:230px;
+  }
+
+  /* ---------- Section shell ---------- */
+  .row{
+    display:flex;
+    gap:16px;
+    margin-top:18px;
+    border-radius:16px;
+    overflow:hidden;
+    border:1.5px solid var(--paper-line);
+    background:#fff;
+  }
+  .tag{
+    flex:0 0 128px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:#fff;
+    padding:16px 10px;
+    gap:8px;
+  }
+  .tag .icon-circle{
+    width:56px;height:56px;border-radius:50%;
+    background:rgba(255,255,255,0.18);
+    display:flex;align-items:center;justify-content:center;
+    font-size:28px;
+    border:2px solid rgba(255,255,255,0.55);
+  }
+  .tag .label{
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    font-weight:600;
+    font-size:16px;
+    line-height:1.25;
+  }
+  .tag .stars{ font-size:15px; letter-spacing:1px; }
+  .tag .risklabel{ font-size:12.5px; font-weight:600; opacity:.95; }
+
+  .tag.red{ background:linear-gradient(160deg,#D2402E,#B22F20); }
+  .tag.orange{ background:linear-gradient(160deg,#EC9A3B,#D97B1F); }
+  .tag.yellow{ background:linear-gradient(160deg,#F0C868,#DDA93E); color:#5A430E;}
+  .tag.yellow .icon-circle{ border-color:rgba(90,67,14,0.4); background:rgba(255,255,255,0.35);}
+  .tag.gray{ background:linear-gradient(160deg,#6B675E,#524F48); }
+  .tag.green{ background:linear-gradient(160deg,#5C9A5C,#417A45); }
+  .tag.plant{ background:linear-gradient(160deg,#9A6B3F,#754E29); }
+  .tag.oilsafe{ background:linear-gradient(160deg,#8FAE63,#6C8B45); }
+
+  .content{ flex:1; padding:16px 20px 18px 4px; }
+  .stack-divider{ border-top:1.5px dashed rgba(0,0,0,0.15); margin:18px 0; }
+
+  /* ---------- Danger #1 block ---------- */
+  .hazard-title{
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    font-weight:600;
+    font-size:19px;
+    color:var(--ink);
+    margin:2px 0 3px;
+  }
+  .hazard-title b{ color:var(--red-2); }
+  .hazard-sub{ font-size:13.5px; color:#6b6255; margin-bottom:10px; }
+
+  .grid3{
+    display:grid;
+    grid-template-columns:1fr 1fr 1.15fr;
+    gap:12px;
+    margin-top:6px;
+  }
+  .mini-card{
+    background:var(--yellow-bg);
+    border:1px solid #EAD9AE;
+    border-radius:10px;
+    padding:10px 12px;
+  }
+  .mini-card h4{
+    margin:0 0 6px;
+    font-size:13.5px;
+    color:#B05A2A;
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    font-weight:600;
+  }
+  .mini-card ul{ margin:0; padding-left:16px; font-size:12.8px; line-height:1.55; }
+  .mini-card.action h4{ color:#2F6B3F; }
+  .mini-card.action{ background:#EDF4E6; border-color:#CFE3C1; }
+  .warn-box{
+    background:#FCEAE6;
+    border:1.5px solid #F0B7A9;
+    border-radius:10px;
+    padding:10px 12px;
+    font-size:12.8px;
+    line-height:1.55;
+  }
+  .warn-box .wtitle{
+    color:var(--red-2);
+    font-weight:700;
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    font-size:13.5px;
+    margin-bottom:4px;
+    display:flex; align-items:center; gap:6px;
+  }
+
+  /* ---------- 3-up plant blocks ---------- */
+  .plant3{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:14px;
+  }
+  .plant-card{ text-align:left; }
+  .plant-card .pname{
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    font-weight:600;
+    color:var(--orange);
+    font-size:14px;
+    line-height:1.3;
+    margin-bottom:6px;
+    min-height:38px;
+    display:flex;
+    align-items:flex-end;
+  }
+  .plant-card svg{ width:100%; height:78px; }
+  .plant-card .pdesc{ font-size:12.5px; color:#6b6255; margin:6px 0 8px; line-height:1.5;}
+  .plant-card .psym{ font-size:12.5px; line-height:1.55; }
+  .plant-card .psym b{ font-family:'Kanit','Waree','Purisa',sans-serif; }
+
+  /* ---------- essential oils grid ---------- */
+  .oils-row{ display:flex; flex-direction:column; gap:14px; }
+  .oils-grid{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    row-gap:18px;
+    column-gap:8px;
+  }
+  .oil-item{
+    flex:0 0 74px;
+    width:74px;
+    text-align:center;
+    font-size:11.3px;
+    line-height:1.3;
+    color:#57503f;
+  }
+  .oil-item svg{ width:36px; height:36px; display:block; margin:0 auto 5px; }
+  .oils-note{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:var(--yellow-bg);
+    border:1px solid #EAD9AE;
+    border-radius:10px;
+    padding:12px 18px;
+    font-size:12.3px;
+    line-height:1.6;
+    color:#5A430E;
+  }
+  .oils-note .note-icon{ flex:0 0 24px; font-size:20px; text-align:center; }
+
+  /* ---------- gray irritants row ---------- */
+  .irritants{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:8px;
+  }
+  .more-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+  }
+  .irr-item{ text-align:center; }
+  .irr-item .icirc{
+    width:52px;height:52px;border-radius:50%;
+    background:#fff; border:2px solid #cfcabf;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 6px; font-size:22px; color:#5B5850;
+  }
+  .irr-item .iname{ font-family:'Kanit','Waree','Purisa',sans-serif; font-weight:600; font-size:12.6px; }
+  .irr-item .isub{ font-size:11px; color:#8a8478; margin-bottom:4px;}
+  .irr-item .idesc{ font-size:11.3px; color:#6b6255; line-height:1.45; }
+
+  /* ---------- green safe row ---------- */
+  .safe-row{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:8px;
+  }
+  .safe-item{ text-align:center; }
+  .safe-item .icirc{
+    width:52px;height:52px;border-radius:50%;
+    background:#EDF4E6; border:2px solid #BFDCB2;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 6px; font-size:22px;
+  }
+  .safe-item .iname{ font-family:'Kanit','Waree','Purisa',sans-serif; font-weight:600; font-size:12.2px; line-height:1.25;}
+  .safe-item .idesc{ font-size:10.6px; color:#6b6255; line-height:1.4; margin-top:3px;}
+  .safe-footer{
+    margin-top:12px;
+    background:#EDF4E6;
+    border:1.5px solid #BFDCB2;
+    border-radius:10px;
+    padding:9px 14px;
+    font-size:13px;
+    color:#2F6B3F;
+    font-weight:600;
+    text-align:center;
+  }
+
+  /* ---------- steps row ---------- */
+  .steps-row{
+    display:flex;
+    border:1.5px solid var(--paper-line);
+    border-radius:16px;
+    margin-top:16px;
+    overflow:hidden;
+    background:#fff;
+  }
+  .steps-label{
+    flex:0 0 118px;
+    background:#EFEAD9;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    color:var(--ink);
+    padding:10px;
+  }
+  .step{
+    flex:1;
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    padding:14px 12px;
+    border-left:1px dashed #D8CDA9;
+  }
+  .step .num{
+    flex:0 0 26px; height:26px; border-radius:50%;
+    background:var(--green-mid); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Kanit','Waree','Purisa',sans-serif; font-weight:700; font-size:13px;
+  }
+  .step .txt{ font-size:12px; line-height:1.5; }
+  .step .txt b{ display:block; font-family:'Kanit','Waree','Purisa',sans-serif; font-size:12.6px; margin-bottom:2px;}
+
+  /* ---------- bottom row ---------- */
+  .bottom-row{
+    display:flex; gap:16px; margin-top:16px;
+  }
+  .fact-box{
+    flex:1;
+    background:#3A382F;
+    color:#F3EFE4;
+    border-radius:16px;
+    padding:18px 26px;
+    display:flex; gap:16px;
+    align-items:center;
+  }
+  .fact-box .bulb{
+    flex:0 0 50px; height:50px; border-radius:50%;
+    background:#F2C744; color:#3A382F;
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px; font-weight:700;
+  }
+  .fact-box h4{
+    font-family:'Kanit','Waree','Purisa',sans-serif;
+    margin:0 0 5px; font-size:16px; color:#F2C744;
+  }
+  .fact-box p{ margin:0; font-size:13px; line-height:1.65; }
+
+  .footer-note{
+    margin-top:14px;
+    font-size:10.5px;
+    color:#8a8478;
+    display:flex;
+    justify-content:space-between;
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- HEADER -->
+  <div class="header">
+    <svg class="corner-leaf" viewBox="0 0 100 160" fill="none">
+      <path d="M20 150 C 15 110, 25 70, 45 30" stroke="#8FA876" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="30" cy="100" rx="16" ry="8" fill="#A9C08B" transform="rotate(-35 30 100)"/>
+      <ellipse cx="40" cy="70" rx="16" ry="8" fill="#96B57A" transform="rotate(-25 40 70)"/>
+      <ellipse cx="46" cy="40" rx="14" ry="7" fill="#A9C08B" transform="rotate(-15 46 40)"/>
+    </svg>
+
+    <!-- Tricolor long-haired Chihuahua illustration -->
+    <svg class="dog-illustration" viewBox="0 0 240 210" fill="none">
+      <ellipse cx="120" cy="188" rx="95" ry="14" fill="#E9DDBE" opacity="0.5"/>
+      <!-- body -->
+      <path d="M60 190 C40 150 45 110 80 100 C100 92 150 92 172 105 C205 122 210 165 190 190 Z" fill="#F4E3C2" stroke="#5A4326" stroke-width="2.5"/>
+      <!-- black tricolor saddle patch -->
+      <path d="M95 100 C120 90 155 95 170 108 C178 118 176 132 165 138 C140 122 110 118 95 112 Z" fill="#2E2A24"/>
+      <!-- tan patches -->
+      <path d="M80 102 C90 98 100 98 108 102 C104 112 96 116 88 112 Z" fill="#C98A4A"/>
+      <!-- long fur tufts on body -->
+      <path d="M60 150 q-12 10 -6 26" stroke="#E8D2A4" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M188 150 q14 10 6 28" stroke="#E8D2A4" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- tail -->
+      <path d="M188 118 C210 100 222 108 218 128 C214 146 196 142 190 128" fill="#F4E3C2" stroke="#5A4326" stroke-width="2.5"/>
+      <path d="M200 108 q14 -4 18 10" stroke="#E8D2A4" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- legs -->
+      <ellipse cx="90" cy="196" rx="12" ry="9" fill="#F4E3C2" stroke="#5A4326" stroke-width="2"/>
+      <ellipse cx="150" cy="196" rx="12" ry="9" fill="#F4E3C2" stroke="#5A4326" stroke-width="2"/>
+      <!-- head -->
+      <circle cx="70" cy="78" r="44" fill="#F6E7C8" stroke="#5A4326" stroke-width="2.5"/>
+      <!-- black cap on head -->
+      <path d="M36 62 C40 38 62 26 82 32 C96 36 104 52 100 66 C82 54 56 50 36 62Z" fill="#2E2A24"/>
+      <!-- tan brow patches -->
+      <ellipse cx="50" cy="58" rx="9" ry="7" fill="#C98A4A"/>
+      <ellipse cx="86" cy="58" rx="9" ry="7" fill="#C98A4A"/>
+      <!-- long ears with fringe -->
+      <path d="M34 58 C10 40 6 14 24 6 C38 2 46 22 44 42 Z" fill="#2E2A24" stroke="#5A4326" stroke-width="2"/>
+      <path d="M100 58 C126 38 132 12 114 4 C100 0 90 20 92 40 Z" fill="#2E2A24" stroke="#5A4326" stroke-width="2"/>
+      <path d="M18 18 q-10 6 -6 18" stroke="#4A4034" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M120 16 q10 6 6 18" stroke="#4A4034" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- muzzle -->
+      <ellipse cx="70" cy="96" rx="20" ry="15" fill="#FBF2DC" stroke="#5A4326" stroke-width="2"/>
+      <ellipse cx="70" cy="90" rx="7" ry="5" fill="#2E2A24"/>
+      <path d="M70 95 v6 M70 101 q-8 6 -14 2 M70 101 q8 6 14 2" stroke="#5A4326" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- big blue eyes -->
+      <circle cx="54" cy="76" r="9" fill="#fff" stroke="#5A4326" stroke-width="1.5"/>
+      <circle cx="55" cy="77" r="5.5" fill="#5B8FBF"/>
+      <circle cx="53" cy="75" r="1.8" fill="#fff"/>
+      <circle cx="90" cy="76" r="9" fill="#fff" stroke="#5A4326" stroke-width="1.5"/>
+      <circle cx="91" cy="77" r="5.5" fill="#5B8FBF"/>
+      <circle cx="89" cy="75" r="1.8" fill="#fff"/>
+      <!-- blush -->
+      <ellipse cx="42" cy="90" rx="6" ry="4" fill="#F0AE8F" opacity="0.6"/>
+      <ellipse cx="102" cy="90" rx="6" ry="4" fill="#F0AE8F" opacity="0.6"/>
+      <!-- sparkles -->
+      <path d="M205 40 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z" fill="#E8D2A4"/>
+      <path d="M222 70 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z" fill="#E8D2A4"/>
+    </svg>
+
+    <h1>สารอันตรายและสารที่ควรเลี่ยง<span>ในผลิตภัณฑ์สำหรับ "สุนัข"</span></h1>
+    <div class="sub">🐾 เช็กก่อนซื้อ เพื่อความปลอดภัยของน้องหมาที่คุณรัก 🐾</div>
+  </div>
+
+  <!-- ============ RED: all life-threatening substances ============ -->
+  <div class="row">
+    <div class="tag red">
+      <div class="icon-circle">☠</div>
+      <div class="label">อันตราย<br>ถึงชีวิต</div>
+      <div class="stars">★★★★★</div>
+      <div class="risklabel">ความเสี่ยง<br>สูงมาก</div>
+    </div>
+    <div class="content">
+      <div class="hazard-title">1. <b>XYLITOL</b> (ไซลิทอล / น้ำตาลหญ้าหวานเทียม)</div>
+      <div class="hazard-sub">มักแฝงตัวอยู่ในผลิตภัณฑ์ที่ดูเหมือนไม่เป็นอันตราย เช่น <b>ยาสีฟันสำหรับคน</b> (ห้ามใช้กับสุนัขเด็ดขาด แม้จะดูเป็นสูตรอ่อนโยน) เจลทำความสะอาดช่องปาก/เจลขัดฟันบางยี่ห้อที่ปรุงแต่งรสหวาน หมากฝรั่งและลูกอมไร้น้ำตาล เนยถั่วสูตร sugar-free ให้สังเกตคำว่า "xylitol" หรือ "birch sugar" บนฉลากส่วนผสมเสมอ</div>
+      <div class="grid3">
+        <div class="mini-card">
+          <h4>อาการเมื่อได้รับพิษ</h4>
+          <ul>
+            <li>อาเจียน ซึม อ่อนแรงฉับพลัน</li>
+            <li>เดินเซ ทรงตัวไม่ได้</li>
+            <li>ชัก</li>
+            <li>ตัวสั่น เหงือกซีด</li>
+            <li>ตับวายเฉียบพลัน (หากได้รับปริมาณมาก)</li>
+          </ul>
+        </div>
+        <div class="mini-card action">
+          <h4>➕ สิ่งที่ต้องทำ</h4>
+          <ul>
+            <li>อย่าปล่อยให้ล่าช้า รีบพาไปสัตวแพทย์ทันที แม้ยังไม่มีอาการ</li>
+            <li>ห้ามให้อาหาร/น้ำผึ้งเองโดยไม่ปรึกษาสัตวแพทย์</li>
+            <li>นำฉลากผลิตภัณฑ์ไปด้วยเพื่อแจ้งปริมาณ</li>
+          </ul>
+        </div>
+        <div class="warn-box">
+          <div class="wtitle">❗ ห้ามใช้ยาสีฟันหรือผลิตภัณฑ์ของคนกับสุนัขเด็ดขาด</div>
+          แม้เพียงปริมาณเล็กน้อย ไซลิทอลกระตุ้นให้ร่างกายสุนัขหลั่งอินซูลินเร็วผิดปกติ ทำให้น้ำตาลในเลือดต่ำและตับถูกทำลายภายในไม่กี่ชั่วโมง
+        </div>
+      </div>
+
+      <div class="stack-divider"></div>
+      <div class="hazard-title">2. IBUPROFEN / NSAIDs (ยาแก้ปวดลดไข้ของคน)</div>
+      <div class="hazard-sub">ยาแก้ปวดลดไข้กลุ่ม NSAIDs ที่คนมักมีติดบ้าน เช่น ไอบูโพรเฟนหรือนาพรอกเซน เป็นพิษร้ายแรงต่อสุนัขได้แม้เพียงเม็ดเดียว ทำให้กระเพาะอาหารทะลุและไตวายเฉียบพลัน <b>อาการ:</b> อาเจียน/ถ่ายเป็นเลือด ซึม ปัสสาวะน้อยลงหรือไม่ปัสสาวะเลย ควรพาไปสัตวแพทย์ทันทีหากสงสัยว่ากินเข้าไป แม้ยังไม่มีอาการ</div>
+
+      <div class="stack-divider"></div>
+      <div class="hazard-title">3. ORGANOPHOSPHATES / CARBAMATES (สารกำจัดแมลงกลุ่มเก่า)</div>
+      <div class="hazard-sub">พบในผลิตภัณฑ์กำจัดเห็บหมัดราคาถูกหรือปลอกคอสูตรเก่าที่ยังหลงเหลือในท้องตลาด ออกฤทธิ์ยับยั้งเอนไซม์ในระบบประสาท หากได้รับปริมาณมากทำให้ระบบหายใจล้มเหลวและเสียชีวิตได้ <b>อาการ:</b> น้ำลายไหล กล้ามเนื้อกระตุก รูม่านตาหด ชัก หายใจลำบาก ควรพาไปสัตวแพทย์ทันทีหากสงสัยว่าสัมผัสหรือกินเข้าไป</div>
+
+      <div class="stack-divider"></div>
+      <div class="hazard-title">4. ZINC OXIDE (สังกะสีออกไซด์)</div>
+      <div class="hazard-sub">พบในครีมทาผื่นผ้าอ้อมหรือครีมกันแดดที่เจ้าของอาจเผลอทาให้สุนัข หากเลียกินเข้าไปปริมาณมากจะทำให้เม็ดเลือดแดงแตกรุนแรง (Hemolytic anemia) <b>อาการ:</b> เหงือกซีดหรือเหลือง ปัสสาวะสีน้ำตาลแดง ซึม อ่อนแรง หากไม่ได้รับการรักษาทันอาจถึงขั้นเสียชีวิตจากภาวะโลหิตจางรุนแรง</div>
+    </div>
+  </div>
+
+  <!-- ============ ORANGE: all high-toxicity substances ============ -->
+  <div class="row">
+    <div class="tag orange">
+      <div class="icon-circle">⚠</div>
+      <div class="label">เป็นพิษสูง</div>
+      <div class="stars">★★★★☆</div>
+      <div class="risklabel">ความเสี่ยง<br>สูง</div>
+    </div>
+    <div class="content">
+      <div class="plant3">
+        <div class="plant-card">
+          <div class="pname">5. PENNYROYAL OIL</div>
+          <svg viewBox="0 0 120 70"><g stroke="#7C6BA6" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M60 65 V15"/><path d="M60 50 q-16 -6 -20 -18"/><path d="M60 40 q16 -6 20 -18"/><path d="M60 30 q-14 -4 -16 -14"/><path d="M60 20 q14 -4 16 -14"/></g><circle cx="40" cy="30" r="3" fill="#9B87C9"/><circle cx="80" cy="20" r="3" fill="#9B87C9"/><circle cx="44" cy="42" r="3" fill="#9B87C9"/></svg>
+          <div class="pdesc">มักพบในสเปรย์/ปลอกคอกันหมัดเห็บสูตร "ธรรมชาติ" ที่อ้างว่าปลอดภัย แต่จริงๆ แล้วเป็นพิษต่อตับได้รุนแรง แม้ในความเข้มข้นต่ำ สุนัขพันธุ์เล็กอย่างชิวาว่าที่มีน้ำหนักตัวน้อยยิ่งเสี่ยงได้รับพิษถึงระดับอันตรายจากปริมาณที่น้อยกว่าสุนัขพันธุ์ใหญ่มาก</div>
+          <div class="psym"><b>อาการ:</b> อาเจียน ท้องเสีย ซึม ชัก ตับวาย</div>
+        </div>
+        <div class="plant-card">
+          <div class="pname">6. WINTERGREEN OIL (METHYL SALICYLATE)</div>
+          <svg viewBox="0 0 120 70"><path d="M60 65 V18" stroke="#4E7A47" stroke-width="2.5" fill="none"/><ellipse cx="46" cy="30" rx="10" ry="6" fill="#5C8B52" transform="rotate(-30 46 30)"/><ellipse cx="74" cy="24" rx="10" ry="6" fill="#5C8B52" transform="rotate(30 74 24)"/><ellipse cx="50" cy="46" rx="10" ry="6" fill="#5C8B52" transform="rotate(-25 50 46)"/><circle cx="40" cy="18" r="4" fill="#C0392B"/><circle cx="80" cy="14" r="4" fill="#C0392B"/><circle cx="66" cy="10" r="4" fill="#C0392B"/></svg>
+          <div class="pdesc">มีฤทธิ์คล้ายแอสไพริน พบในบาล์ม/น้ำมันนวดคลายกล้ามเนื้อสำหรับคนที่เจ้าของอาจเผลอใช้กับสุนัข หรือให้สุนัขเลียบริเวณที่ทาไว้</div>
+          <div class="psym"><b>อาการ:</b> อาเจียน หายใจเร็ว ซึม ชัก ภาวะกรดในเลือดสูง</div>
+        </div>
+        <div class="plant-card">
+          <div class="pname">7. TEA TREE OIL</div>
+          <svg viewBox="0 0 120 70"><path d="M60 65 V8" stroke="#4E7A47" stroke-width="2.5" fill="none"/><g stroke="#5C8B52" stroke-width="2" fill="none"><path d="M60 12 l-16 -5"/><path d="M60 12 l16 -5"/><path d="M60 22 l-18 -5"/><path d="M60 22 l18 -5"/><path d="M60 34 l-20 -3"/><path d="M60 34 l20 -3"/><path d="M60 46 l-18 -2"/><path d="M60 46 l18 -2"/><path d="M60 58 l-16 0"/><path d="M60 58 l16 0"/></g></svg>
+          <div class="pdesc">มักถูกนำมาทาแผลหรือจุดที่มีอาการคันแบบไม่เจือจาง เช่น อุ้งเท้าหรือผิวหนังอักเสบ (hot spot) ซึ่งเป็นจุดที่สุนัขมักเลียซ้ำๆ หากเข้มข้นเกิน 2.5–10% จะเป็นพิษได้ทั้งจากการดูดซึมผิวหนังและการกลืนกินจากการเลีย</div>
+          <div class="psym"><b>อาการ:</b> อาเจียน เดินเซ ซึม กล้ามเนื้ออ่อนแรง ตัวสั่น</div>
+        </div>
+      </div>
+
+      <div class="stack-divider"></div>
+      <div class="hazard-title" style="margin-bottom:10px;">สารอันตรายอื่นๆ ที่มักถูกมองข้าม</div>
+      <div class="more-grid">
+        <div class="irr-item">
+          <div class="icirc">🧴</div>
+          <div class="iname">8. SELENIUM SULFIDE</div>
+          <div class="isub">(แชมพูขจัดรังแคของคน)</div>
+          <div class="idesc">เจ้าของบางคนเข้าใจผิดว่าใช้ขจัดรังแคสุนัขได้เหมือนคน หากเลียกินหรือดูดซึมเข้าสู่ร่างกายปริมาณมากจะเป็นพิษต่อตับและระบบทางเดินอาหาร</div>
+        </div>
+        <div class="irr-item">
+          <div class="icirc">💧</div>
+          <div class="iname">9. BORIC ACID</div>
+          <div class="isub">(กรดบอริก)</div>
+          <div class="idesc">พบในผงโรยกำจัดหมัดบนพรมหรือเตียงนอนที่เจ้าของใช้ในบ้าน สุนัขที่นอนคลุกพรมแล้วเลียขนหรือเลียอุ้งเท้าอาจได้รับพิษต่อระบบทางเดินอาหารและระบบประสาท</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============ PLANT: toxic plants ============ -->
+  <div class="row">
+    <div class="tag plant">
+      <div class="icon-circle">🌿</div>
+      <div class="label">พืชมีพิษ</div>
+      <div class="stars">★★★★☆</div>
+      <div class="risklabel">ความเสี่ยง<br>สูง</div>
+    </div>
+    <div class="content">
+      <div class="hazard-title">พืชในบ้านและสวนที่เป็นพิษต่อสุนัข</div>
+      <div class="hazard-sub">พืชประดับหลายชนิดที่นิยมปลูกในบ้านหรือสวนอาจเป็นอันตรายถึงชีวิตหากสุนัขกัดแทะหรือกลืนกินเข้าไป ควรตรวจสอบพันธุ์ไม้รอบบ้านก่อนปล่อยให้สุนัขเดินเล่นอิสระ</div>
+      <div class="plant3">
+        <div class="plant-card">
+          <div class="pname">SAGO PALM (ปรงญี่ปุ่น)</div>
+          <svg viewBox="0 0 120 70"><path d="M60 65 V30" stroke="#4E7A47" stroke-width="3" fill="none"/><g stroke="#5C8B52" stroke-width="2" fill="none"><path d="M60 40 l-30 -8"/><path d="M60 40 l30 -8"/><path d="M60 34 l-28 -18"/><path d="M60 34 l28 -18"/><path d="M60 30 l-20 -22"/><path d="M60 30 l20 -22"/><path d="M60 30 V8"/></g></svg>
+          <div class="pdesc">เมล็ดมีสารพิษเข้มข้นที่สุด แม้เพียง 1–2 เมล็ดก็อาจทำลายตับได้เฉียบพลัน นิยมปลูกเป็นไม้ประดับในสวนหรือกระถางโดยเจ้าของหลายคนไม่ทราบว่ามีพิษร้ายแรง</div>
+          <div class="psym"><b>อาการ:</b> อาเจียน ถ่ายเป็นเลือด ซึม ตับวาย ชัก</div>
+        </div>
+        <div class="plant-card">
+          <div class="pname">DIEFFENBACHIA (สาวน้อยประแป้ง)</div>
+          <svg viewBox="0 0 120 70"><path d="M60 65 V20" stroke="#4E7A47" stroke-width="3" fill="none"/><ellipse cx="42" cy="24" rx="18" ry="10" fill="#5C8B52" transform="rotate(-20 42 24)"/><ellipse cx="78" cy="18" rx="18" ry="10" fill="#6E9B6A" transform="rotate(15 78 18)"/><ellipse cx="42" cy="24" rx="9" ry="5" fill="#F2EEDD" transform="rotate(-20 42 24)"/><ellipse cx="78" cy="18" rx="9" ry="5" fill="#F2EEDD" transform="rotate(15 78 18)"/></svg>
+          <div class="pdesc">ไม้ประดับใบสวยที่นิยมปลูกในกระถางแทบทุกบ้านในไทย ทุกส่วนมีผลึกแคลเซียมออกซาเลตเข็มเล็กๆ จำนวนมาก เมื่อสุนัขกัดหรือเคี้ยวใบเล่นจะทำให้เกิดการระคายเคืองรุนแรงในปากและลำคอทันที</div>
+          <div class="psym"><b>อาการ:</b> น้ำลายไหลมาก เจ็บปาก กลืนลำบาก อาเจียน บวมที่ปากและลิ้น</div>
+        </div>
+        <div class="plant-card">
+          <div class="pname">OLEANDER (ยี่โถ)</div>
+          <svg viewBox="0 0 120 70"><path d="M60 65 V15" stroke="#4E7A47" stroke-width="2.5" fill="none"/><path d="M60 40 l-22 -10" stroke="#5C8B52" stroke-width="3" fill="none"/><path d="M60 40 l22 -10" stroke="#5C8B52" stroke-width="3" fill="none"/><path d="M60 50 l-20 -6" stroke="#5C8B52" stroke-width="3" fill="none"/><path d="M60 50 l20 -6" stroke="#5C8B52" stroke-width="3" fill="none"/><g fill="#E8527A"><circle cx="50" cy="16" r="7"/><circle cx="66" cy="12" r="7"/><circle cx="58" cy="24" r="7"/></g></svg>
+          <div class="pdesc">ทุกส่วนของต้นมีสารพิษกลุ่ม cardiac glycosides แม้แต่น้ำที่แช่กิ่งไม้หรือควันจากการเผาใบก็ยังเป็นพิษ</div>
+          <div class="psym"><b>อาการ:</b> หัวใจเต้นผิดจังหวะรุนแรง อาเจียน ตัวสั่น เสียชีวิตกะทันหัน</div>
+        </div>
+        <div class="plant-card">
+          <div class="pname">CALADIUM (บอนสี)</div>
+          <svg viewBox="0 0 120 70"><path d="M60 65 V18" stroke="#4E7A47" stroke-width="2.5" fill="none"/><ellipse cx="44" cy="24" rx="16" ry="16" fill="#E27DA0" transform="rotate(-15 44 24)"/><ellipse cx="76" cy="20" rx="16" ry="16" fill="#F2A8C4" transform="rotate(15 76 20)"/><path d="M60 18 L60 36" stroke="#fff" stroke-width="1.5"/></svg>
+          <div class="pdesc">ไม้ประดับใบลายสีสันสวยงามที่ปลูกกันแพร่หลายในสวนไทย มีผลึกแคลเซียมออกซาเลตในทุกส่วน สุนัขที่กัดแทะใบจะระคายเคืองปากและระบบทางเดินอาหารทันที</div>
+          <div class="psym"><b>อาการ:</b> น้ำลายไหล เจ็บปาก อาเจียน เบื่ออาหาร</div>
+        </div>
+        <div class="plant-card">
+          <div class="pname">ALOE VERA (ว่านหางจระเข้)</div>
+          <svg viewBox="0 0 120 70"><path d="M60 68 L60 45" stroke="#4E7A47" stroke-width="3" fill="none"/><path d="M60 45 L38 15" stroke="#7CA96B" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M60 45 L82 15" stroke="#8FB87E" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M60 45 L60 8" stroke="#6E9B6A" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M60 45 L44 30" stroke="#8FB87E" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M60 45 L76 30" stroke="#7CA96B" stroke-width="7" stroke-linecap="round" fill="none"/></svg>
+          <div class="pdesc">ปลูกแทบทุกบ้านเพื่อใช้ประโยชน์ด้านผิวพรรณ แต่วุ้นและยางสีเหลืองใต้ผิวใบมีสาร saponin (aloin) ที่เป็นพิษต่อสุนัข แม้ไม่ถึงชีวิตแต่ทำให้ไม่สบายตัวได้มาก</div>
+          <div class="psym"><b>อาการ:</b> อาเจียน ท้องเสีย ซึม ปัสสาวะเปลี่ยนสี</div>
+        </div>
+        <div class="plant-card">
+          <div class="pname">POINSETTIA (ต้นคริสต์มาส)</div>
+          <svg viewBox="0 0 120 70"><path d="M60 65 V30" stroke="#4E7A47" stroke-width="2.5" fill="none"/><g fill="#C0392B"><path d="M60 30 L60 5 L68 22 Z"/><path d="M60 30 L82 12 L74 28 Z"/><path d="M60 30 L88 32 L70 36 Z"/><path d="M60 30 L38 12 L46 28 Z"/><path d="M60 30 L32 32 L50 36 Z"/></g><circle cx="60" cy="30" r="5" fill="#EFC75E"/></svg>
+          <div class="pdesc">ไม้กระถางยอดนิยมช่วงเทศกาลปีใหม่ที่มีขายทั่วไปในไทย น้ำยางสีขาวข้นในลำต้นและใบมีสาร diterpenoid euphorbol esters ที่ระคายเคืองผิวหนังและระบบทางเดินอาหารเมื่อสุนัขกัดเล่น</div>
+          <div class="psym"><b>อาการ:</b> น้ำลายไหล อาเจียน ระคายเคืองในปาก ผิวหนังอักเสบหากสัมผัสยาง</div>
+        </div>
+      </div>
+      <div class="warn-box" style="margin-top:14px;">
+        <div class="wtitle">❗ SAGO PALM คือหนึ่งในพืชบ้านที่อันตรายที่สุดสำหรับสุนัข</div>
+        แม้ได้รับการรักษาทันที อัตราการเสียชีวิตจากพิษเมล็ดปรงยังคงสูง ไม่ควรปลูกไว้ในบ้านหรือสวนที่มีสุนัขเด็ดขาด และควรพาไปสัตวแพทย์ทันทีหากสงสัยว่ากัดแทะพืชชนิดใดในกลุ่มนี้
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ YELLOW: essential oils to avoid ============ -->
+  <div class="row">
+    <div class="tag yellow">
+      <div class="icon-circle">−</div>
+      <div class="label">ควรหลีกเลี่ยง</div>
+      <div class="stars">★★★☆☆</div>
+      <div class="risklabel">ความเสี่ยง<br>ปานกลาง</div>
+    </div>
+    <div class="content">
+      <div class="hazard-title" style="margin-bottom:10px;">10. ESSENTIAL OILS ที่ควรหลีกเลี่ยง</div>
+      <div class="oils-row">
+        <div class="oils-grid">
+          <!-- reused simple leaf/drop icon generator -->
+          <div class="oil-item"><svg viewBox="0 0 40 40"><path d="M20 34 V10" stroke="#8FA876" stroke-width="2.5" fill="none"/><path d="M20 18 q-10 -2 -12 -12 q10 0 12 12" fill="#A9C08B"/><path d="M20 26 q10 -2 12 -12 q-10 0 -12 12" fill="#8FA876"/></svg>Tea Tree</div>
+          <div class="oil-item"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="#8FA876"/><circle cx="20" cy="12" r="4" fill="#A9C08B"/></svg>Eucalyptus</div>
+          <div class="oil-item"><svg viewBox="0 0 40 40"><path d="M20 6 L30 34 L10 34 Z" fill="#5C8B52"/></svg>Pine</div>
+          <div class="oil-item"><svg viewBox="0 0 40 40"><circle cx="16" cy="20" r="6" fill="#C0392B"/><circle cx="24" cy="16" r="6" fill="#C0392B"/><path d="M20 30 V16" stroke="#4E7A47" stroke-width="2"/></svg>Wintergreen</div>
+          <div class="oil-item"><svg viewBox="0 0 40 40"><rect x="16" y="8" width="8" height="24" rx="3" fill="#B07A44"/></svg>Cinnamon</div>
+          <div class="oil-item"><svg viewBox="0 0 40 40"><path d="M20 8 l4 16 h-8 z" fill="#7A5A34"/><rect x="18" y="24" width="4" height="8" fill="#5A4326"/></svg>Clove</div>
+          <div class="oil-item"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12" fill="#F2A84C"/><circle cx="20" cy="20" r="6" fill="#FBEADF"/></svg>Citrus Oils</div>
+          <div class="oil-item"><svg viewBox="0 0 40 40"><path d="M20 34 V10" stroke="#8FA876" stroke-width="2.5" fill="none"/><ellipse cx="14" cy="18" rx="7" ry="4" fill="#A9C08B" transform="rotate(-30 14 18)"/><ellipse cx="26" cy="18" rx="7" ry="4" fill="#8FA876" transform="rotate(30 26 18)"/></svg>Peppermint</div>
+          <div class="oil-item"><svg viewBox="0 0 40 40"><path d="M20 34 V14" stroke="#7C6BA6" stroke-width="2.5" fill="none"/><circle cx="15" cy="18" r="3" fill="#9B87C9"/><circle cx="25" cy="14" r="3" fill="#9B87C9"/><circle cx="17" cy="26" r="3" fill="#9B87C9"/></svg>Pennyroyal</div>
+          <div class="oil-item"><svg viewBox="0 0 40 40"><path d="M20 34 V12" stroke="#5C8B52" stroke-width="2.5" fill="none"/><ellipse cx="15" cy="20" rx="5" ry="3" fill="#7CA96B" transform="rotate(-25 15 20)"/><ellipse cx="25" cy="16" rx="5" ry="3" fill="#7CA96B" transform="rotate(25 25 16)"/></svg>Oregano</div>
+          <div class="oil-item"><svg viewBox="0 0 40 40"><path d="M20 34 V12" stroke="#5C8B52" stroke-width="2" fill="none"/><ellipse cx="16" cy="22" rx="4" ry="2.5" fill="#8FA876" transform="rotate(-20 16 22)"/><ellipse cx="24" cy="18" rx="4" ry="2.5" fill="#8FA876" transform="rotate(20 24 18)"/></svg>Thyme</div>
+          <div class="oil-item"><svg viewBox="0 0 40 40"><path d="M20 20 q-10 -4 -6 -14 q10 2 6 14" fill="#F2D45C"/><path d="M20 20 q10 -4 6 -14 q-10 2 -6 14" fill="#EFC03A"/></svg>Ylang Ylang</div>
+          <div class="oil-item"><svg viewBox="0 0 40 40"><path d="M20 34 V10" stroke="#8FA876" stroke-width="2.5" fill="none"/><path d="M20 16 q-9 -2 -10 -10 q9 0 10 10" fill="#C9DDB8"/></svg>Sweet Birch</div>
+        </div>
+        <div class="oils-note"><div class="note-icon">⚠</div><div>คำว่า "สกัดจากธรรมชาติ" ไม่ได้แปลว่าปลอดภัย สุนัขมักได้พิษจากการเคี้ยวขวดน้ำมันหรือเลียน้ำที่หกจากเครื่องกระจายกลิ่น พันธุ์ที่มียีน MDR1 เช่น Collie, Border Collie ไวต่อพิษเป็นพิเศษ แม้จะทนทานกว่าแมว แต่ Lavender, Chamomile หรือ Frankincense ก็ควรใช้อย่างระวังและปรึกษาสัตวแพทย์ก่อนเสมอ</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ OLIVE: safer essential oils ============ -->
+  <div class="row">
+    <div class="tag oilsafe">
+      <div class="icon-circle">🌸</div>
+      <div class="label">ปลอดภัยกว่า<br>(ใช้อย่างระวัง)</div>
+      <div class="stars">★★☆☆☆</div>
+      <div class="risklabel">ความเสี่ยง<br>ต่ำ–ปานกลาง</div>
+    </div>
+    <div class="content">
+      <div class="hazard-title" style="margin-bottom:10px;">น้ำมันหอมระเหยที่ปลอดภัยกว่าสำหรับสุนัข</div>
+      <div class="oils-row">
+        <div class="oils-grid">
+          <div class="oil-item"><svg viewBox="0 0 40 40"><path d="M20 34 V14" stroke="#7C6BA6" stroke-width="2.5" fill="none"/><ellipse cx="20" cy="10" rx="4" ry="10" fill="#9B87C9"/></svg>Lavender</div>
+          <div class="oil-item"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="5" fill="#F2C744"/><g fill="#fff" stroke="#E8D2A4"><ellipse cx="20" cy="10" rx="3" ry="6"/><ellipse cx="20" cy="30" rx="3" ry="6"/><ellipse cx="10" cy="20" rx="6" ry="3"/><ellipse cx="30" cy="20" rx="6" ry="3"/></g></svg>Roman Chamomile</div>
+          <div class="oil-item"><svg viewBox="0 0 40 40"><path d="M20 8 C28 20 28 30 20 34 C12 30 12 20 20 8 Z" fill="#D9A05B"/></svg>Frankincense</div>
+          <div class="oil-item"><svg viewBox="0 0 40 40"><path d="M20 6 L28 20 H12 Z" fill="#5C8B52"/><path d="M20 16 L30 30 H10 Z" fill="#4E7A47"/><rect x="17" y="30" width="6" height="6" fill="#7A5A34"/></svg>Cedarwood</div>
+          <div class="oil-item"><svg viewBox="0 0 40 40"><path d="M20 8 C26 18 26 28 20 32 C14 28 14 18 20 8 Z" fill="#B07A44"/></svg>Copaiba</div>
+          <div class="oil-item"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="12" ry="8" fill="#E8A85C"/><ellipse cx="12" cy="16" rx="5" ry="4" fill="#E8A85C"/><ellipse cx="28" cy="24" rx="5" ry="4" fill="#E8A85C"/></svg>Ginger</div>
+        </div>
+        <div class="oils-note" style="background:#EDF4E6;border-color:#CFE3C1;color:#2F6B3F;"><div class="note-icon">🌸</div><div>"ปลอดภัยกว่า" ไม่ได้แปลว่า "ปลอดภัย 100%" ควรเจือจางให้เหมาะสม (โดยทั่วไปไม่เกิน 0.5–1% สำหรับสุนัข) ใช้เครื่องกระจายกลิ่นในพื้นที่ระบายอากาศดีและให้สุนัขออกจากห้องได้เสมอ หลีกเลี่ยงบริเวณใบหน้า ดวงตา จมูก และควรปรึกษาสัตวแพทย์ก่อนใช้กับลูกสุนัข แม่สุนัขตั้งท้อง/ให้นม หรือพันธุ์ที่มียีน MDR1 เช่น Collie, Border Collie</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ GRAY: irritants ============ -->
+  <div class="row">
+    <div class="tag gray">
+      <div class="icon-circle">〜</div>
+      <div class="label">อาจระคายเคือง</div>
+      <div class="stars">★★★☆☆</div>
+      <div class="risklabel">ความเสี่ยง<br>ต่ำ–ปานกลาง</div>
+    </div>
+    <div class="content">
+      <div class="irritants">
+        <div class="irr-item">
+          <div class="icirc">💧</div>
+          <div class="iname">SLS / SLES</div>
+          <div class="isub">(Sodium Lauryl / Laureth Sulfate)</div>
+          <div class="idesc">สารทำความสะอาดฤทธิ์แรง อาจทำให้ผิวแห้ง ระคายเคือง ผิวหนังและตา</div>
+        </div>
+        <div class="irr-item">
+          <div class="icirc">🧴</div>
+          <div class="iname">ALCOHOL</div>
+          <div class="isub">(แอลกอฮอล์)</div>
+          <div class="idesc">ทำให้ผิวแห้ง ระคายเคือง และเป็นพิษหากเลียเข้าปริมาณมาก</div>
+        </div>
+        <div class="irr-item">
+          <div class="icirc">🛡</div>
+          <div class="iname">TRICLOSAN</div>
+          <div class="isub">(ไตรโคลซาน)</div>
+          <div class="idesc">อาจก่อให้เกิดการระคายเคืองผิวหนัง และรบกวนระบบฮอร์โมน</div>
+        </div>
+        <div class="irr-item">
+          <div class="icirc">💧</div>
+          <div class="iname">SODIUM HYPOCHLORITE</div>
+          <div class="isub">(คลอรีน / น้ำยาฟอกขาว)</div>
+          <div class="idesc">สารฟอกขาวที่อาจให้เกิดการระคายเคืองระบบทางเดินหายใจและผิวหนัง</div>
+        </div>
+        <div class="irr-item">
+          <div class="icirc">〰</div>
+          <div class="iname">AMMONIA</div>
+          <div class="isub">(แอมโมเนีย)</div>
+          <div class="idesc">สุนัขมักดมพื้นและเดินเปลือยเท้า จึงสัมผัสสารตกค้างบนพื้นได้ง่าย ระคายเคืองรุนแรงต่อจมูกที่ไวมากและดวงตา</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ GREEN: gentle ingredients ============ -->
+  <div class="row">
+    <div class="tag green">
+      <div class="icon-circle">✓</div>
+      <div class="label">ส่วนผสมที่<br>อ่อนโยนและ<br>ปลอดภัยกว่า</div>
+      <div class="stars">★★★★☆</div>
+      <div class="risklabel">ความเสี่ยงต่ำ</div>
+    </div>
+    <div class="content">
+      <div class="safe-row">
+        <div class="safe-item"><div class="icirc">🌿</div><div class="iname">Decyl / Lauryl Glucoside</div></div>
+        <div class="safe-item"><div class="icirc">🌾</div><div class="iname">Oatmeal (Colloidal)</div></div>
+        <div class="safe-item"><div class="icirc">🌵</div><div class="iname">Aloe Vera</div></div>
+        <div class="safe-item"><div class="icirc">💧</div><div class="iname">Glycerin</div></div>
+        <div class="safe-item"><div class="icirc">🧪</div><div class="iname">Panthenol (Pro-Vitamin B5)</div></div>
+        <div class="safe-item"><div class="icirc">🛡</div><div class="iname">Ceramide</div></div>
+        <div class="safe-item"><div class="icirc">🌱</div><div class="iname">Allantoin</div></div>
+      </div>
+      <div class="safe-footer">✅ เลือกผลิตภัณฑ์ที่ระบุว่า "สำหรับสุนัข" โดยเฉพาะ มีค่า pH เหมาะสม (ประมาณ 6.5–7.5) และเหมาะกับประเภทขน เช่น สุนัขขนสองชั้นควรเลือกสูตรที่ไม่ทำให้ขนแห้งเสียหรืออาบน้ำถี่เกินไป</div>
+    </div>
+  </div>
+
+  <!-- ============ STEPS ============ -->
+  <div class="steps-row">
+    <div class="steps-label">ขั้นตอน<br>ก่อนซื้อทุกครั้ง</div>
+    <div class="step"><div class="num">🛒</div><div class="txt"><b>เช็กว่าระบุว่า</b>"สำหรับสุนัข" หรือระบุน้ำหนัก/สายพันธุ์ชัดเจน</div></div>
+    <div class="step"><div class="num">📋</div><div class="txt"><b>อ่านส่วนผสม (Ingredients)</b>ทุกครั้ง โดยเฉพาะข้อความหน้าผลิตภัณฑ์</div></div>
+    <div class="step"><div class="num">✅</div><div class="txt"><b>เลือกผลิตภัณฑ์ที่ไม่มีสารเคมี</b>รุนแรงและน้ำมันหอมระเหยเข้มข้นหากไม่จำเป็น</div></div>
+    <div class="step"><div class="num">🐾</div><div class="txt"><b>ระวังพันธุ์ไวต่อยา</b>เช่น Collie, Border Collie, Australian Shepherd ที่มียีน MDR1</div></div>
+  </div>
+
+  <!-- ============ BOTTOM: fact ============ -->
+  <div class="bottom-row">
+    <div class="fact-box">
+      <div class="bulb">💡</div>
+      <div>
+        <h4>รู้หรือไม่? ทำไมชิวาว่าต้องระวังเป็นพิเศษ</h4>
+        <p>ชิวาว่ามีน้ำหนักตัวเฉลี่ยเพียง 1.5–3 กก. ปริมาณสารพิษระดับ "เล็กน้อย" สำหรับสุนัขพันธุ์ใหญ่ อาจถึงขั้นเป็นอันตรายถึงชีวิตสำหรับชิวาว่าได้ในทันที นอกจากนี้ด้วยขนาดตัวที่เล็กและอัตราการเผาผลาญที่สูง ชิวาว่ายังเสี่ยงต่อภาวะน้ำตาลในเลือดต่ำ (Hypoglycemia) ได้ง่ายกว่าสุนัขทั่วไปอยู่แล้ว จึงยิ่งอันตรายมากขึ้นเมื่อได้รับสารอย่างไซลิทอลแม้ในปริมาณน้อย</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>แหล่งอ้างอิง : Merck Veterinary Manual, ASPCA Animal Poison Control Center, Pet Poison Helpline, AVMA</span>
+    <span>อัปเดต : กรกฎาคม 2569</span>
+  </div>
+
+</div>
+</body>
+</html>
